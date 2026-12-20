@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>みらたま｜暮らしから始める 気候アクション診断</title>
+<style>
+:root{--navy:#17324d;--teal:#168f9e;--green:#43a047;--orange:#f28c35;--blue:#3186c7;--yellow:#e1a722;--ink:#20323a;--bg:#f4faf2;--line:#dceadb}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;color:var(--ink);background:linear-gradient(145deg,#f7fbf2,#eaf7f3);min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:18px}.hero{background:linear-gradient(120deg,#17324d,#177e75);color:#fff;border-radius:26px;padding:26px 30px;box-shadow:0 10px 30px #17324d22}.hero .brand{display:inline-block;padding:6px 12px;border-radius:999px;background:#ffffff20;font-size:14px;font-weight:800}.hero h1{font-size:clamp(27px,5vw,43px);margin:12px 0 5px;line-height:1.15}.hero p{margin:0;color:#e2f5ed;font-weight:650}.card{margin-top:20px;background:#fff;border:2px solid var(--line);border-radius:25px;padding:clamp(22px,5vw,38px);box-shadow:0 8px 25px #17324d12;text-align:center}.tag{color:var(--teal);font-size:14px;letter-spacing:.08em;font-weight:900}.question{font-size:clamp(22px,4.6vw,34px);font-weight:850;line-height:1.5;color:var(--navy);max-width:820px;margin:10px auto}.hint{text-align:center;color:#65756f;margin:16px 0 10px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:16px}.btn{border:0;border-radius:20px;min-height:82px;padding:16px;font-size:clamp(19px,3.5vw,27px);font-weight:900;color:#fff;cursor:pointer;box-shadow:0 6px 16px #20323a20;transition:transform .12s,background .12s,box-shadow .12s}.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 9px 20px #20323a2b;outline:4px solid #ffffff;outline-offset:-7px}.yes{background:#43a047}.yes:hover,.yes:focus-visible{background:#2e7d32}.no{background:#f28c35}.no:hover,.no:focus-visible{background:#d96f16}.route{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 17px;margin-top:18px}.route b{color:var(--navy)}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.chip{background:#edf6e9;padding:7px 11px;border-radius:999px;font-size:14px;font-weight:750;color:#31554a}.progressTrack{height:9px;background:#dfece0;border-radius:99px;overflow:hidden;margin:20px 0 0}.progress{height:100%;background:linear-gradient(90deg,var(--teal),var(--green),var(--yellow));width:0;transition:width .3s}.result{color:#fff;border:none;text-align:center}.resultIcon{font-size:50px}.resultType{font-weight:900;opacity:.95;margin-top:3px}.result h2{font-size:clamp(25px,5vw,40px);margin:7px auto 15px;line-height:1.25;max-width:760px}.result p{font-size:clamp(17px,3vw,21px);line-height:1.65;max-width:770px;margin:0 auto}.next{margin:19px auto 0;max-width:740px;background:#ffffffeb;color:var(--navy);padding:15px 18px;border-radius:16px;font-weight:850}.reset{margin-top:17px;background:var(--navy);min-height:58px;font-size:18px;width:100%}.footer{text-align:center;color:#60736d;font-size:13px;padding:22px 6px}.hidden{display:none}
+@media(max-width:600px){.wrap{padding:10px}.hero{border-radius:20px;padding:21px}.card{border-radius:20px}.buttons{grid-template-columns:1fr}.btn{min-height:70px}.route{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.adminNav{display:flex;justify-content:flex-end;margin:12px 0}.adminLink,.backLink{background:#fff;border:2px solid #b7d8d1;border-radius:12px;color:#17324d;padding:10px 16px;font-size:15px;font-weight:800;cursor:pointer}.adminLink:hover,.backLink:hover{background:#e6f5ed}.adminPage{background:white;border:1px solid #dceadb;border-radius:22px;padding:clamp(16px,4vw,30px);margin-top:14px}.adminPage h2{color:#17324d;margin-top:0}.adminPage h3{color:#177e75}.adminTable{width:100%;border-collapse:collapse;font-size:14px}.adminTable th,.adminTable td{padding:12px 10px;border-bottom:1px solid #e2eae6;text-align:left;vertical-align:top}.adminTable th{background:#eaf5ee;color:#17324d}.adminTable td:first-child{font-weight:800;white-space:nowrap}.adminTable .dest{font-weight:800;color:#166a60}.tableScroll{overflow-x:auto}.adminTip{background:#eff8f2;border-left:5px solid #43a047;padding:13px 16px;border-radius:10px;margin:14px 0;line-height:1.7}.adminResult{border:1px solid #dceadb;border-radius:15px;padding:14px;margin:12px 0}.adminResult strong{color:#17324d}.adminResult ul{margin-bottom:0;line-height:1.8}.adminSmall{color:#6b7570;font-size:13px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="hero"><span class="brand">さやまエコフェスタ ｜ みらたま</span><h1>🌱 あなたはどのタイプ？</h1><p>暮らしから始める 気候アクション診断</p></section>
+<nav class="adminNav"><button class="adminLink" id="adminOpen" type="button" onclick="showAdmin(true)">⚙️ スタッフ用・設問一覧</button></nav>
+<div id="quizArea">
+<div class="progressTrack" aria-hidden="true"><div id="progress" class="progress"></div></div>
+<section id="questionCard" class="card"><div id="tag" class="tag"></div><div id="question" class="question"></div></section>
+<p id="hint" class="hint">自分の感覚に近い方を選んでください（結果は会話のきっかけです）</p>
+<div id="buttons" class="buttons"><button class="btn yes" type="button" onclick="answer('YES')">YES　そう思う</button><button class="btn no" type="button" onclick="answer('NO')">NO　ちがうかな</button></div>
+<section id="result" class="card result hidden" aria-live="polite"></section>
+<section id="route" class="route hidden"><b>🪜 あなたがたどった「あみだルート」</b><div id="chips" class="chips"></div></section>
+<button id="reset" class="btn reset hidden" type="button" onclick="resetApp()">🔄 もう一度診断する</button>
+<div class="footer">診断結果をみらたまスタッフに見せてください。あなたに合った気候アクションをご紹介します！</div>
+</div>
+<section id="adminPage" class="adminPage hidden" aria-label="スタッフ用情報">
+<button class="backLink" type="button" onclick="showAdmin(false)">← 診断画面へ戻る</button>
+<h2>⚙️ みらたま スタッフ用ガイド</h2>
+<div class="adminTip"><b>目的：</b>診断は性格を決めつけるものではなく、来場者との会話のきっかけです。結果画面を見せてもらい、興味に合わせて紹介しましょう。<br><b>使い方：</b>診断結果のTYPEを確認 → 話しかける → 資料や活動を紹介。</div>
+<h3>① 設問一覧・YES／NOの分岐</h3>
+<div class="tableScroll"><table class="adminTable"><thead><tr><th>番号</th><th>設問</th><th>YES →</th><th>NO →</th></tr></thead><tbody id="adminQuestions"></tbody></table></div>
+<h3>② TYPE別・来場者への案内</h3><div id="adminResults"></div>
+<h3>③ 当日の運営メモ</h3>
+<ul><li>まずは「診断結果を見せてもらえますか？」と声をかける。</li><li>結果が本人の感覚と違えば、気になるテーマを優先して紹介する。</li><li>A：DIY断熱の実例写真や窓まわりの工夫を紹介。</li><li>B：内窓・断熱改修事例、専門業者への相談、利用可能な補助制度の確認方法を紹介。</li><li>C：室温・光熱費の比較グラフ、サーモカメラ画像を見せる。</li><li>D：学校断熱、学校の暑さアンケート、みらたまの活動・勉強会を紹介。</li><li>診断は医療・建築の専門的判定ではありません。改修効果は建物や施工条件によって異なります。</li></ul>
+<div class="adminTip"><b>確認事項：</b>現行のQ10はYES・NOともにTYPE Aへ進む暫定分岐です。質問の趣旨と合わない回答もあるため、イベント前に見直すことをおすすめします。</div>
+<p class="adminSmall">この画面はスタッフ向けの案内ページです。パスワード保護はありません。公開サイトの閲覧者も開けるため、個人情報や内部連絡先・パスワードは掲載しないでください。</p>
+<button class="backLink" type="button" onclick="showAdmin(false)">← 診断画面へ戻る</button>
+</section>
+</main>
+<script>
+const Q={
+START:['START','最近の猛暑や大雨など、気候変動を身近な問題だと感じる？','Q2','Q3'],
+Q2:['Q2｜気候変動と暮らし','気候変動対策は、自分の暮らしの中からも始められると思う？','Q4','Q5'],
+Q3:['Q3｜暮らしの困りごと','夏の暑さや冬の寒さ、冷暖房の光熱費が気になることがある？','Q5','Q6'],
+Q4:['Q4｜地域への関心','自分の暮らしだけでなく、学校や地域の環境もよくしたいと思う？','Q7','Q8'],
+Q5:['Q5｜断熱への関心','住まいの「断熱」で、暑さ・寒さの我慢を減らし、省エネにもつなげられることに関心がある？','Q8','Q9'],
+Q6:['Q6｜まずは知る','気候変動や断熱について、まずは仕組みを知ってみたい？','Q8','Q10'],
+Q7:['Q7｜みんなで取り組む','学校や地域の断熱・暑さ対策を、仲間と一緒に広げてみたい？','D','Q8'],
+Q8:['Q8｜数字で確かめる','断熱の効果を、室温や光熱費などの数字で確かめてみたい？','C','Q9'],
+Q9:['Q9｜本格的な改善','内窓の設置など、住まいの断熱性能を本格的に改善してみたい？','B','Q10'],
+Q10:['Q10｜身近な工夫','まずは窓まわりなど、身近で手軽な工夫から試してみたい？','A','A']};
+const R={
+A:['🟠','TYPE A','暮らしから始めるタイプ','身近な暮らしの中で、自分にできることから少しずつ取り組みたいタイプ。','#f28c35','DIY断熱や窓の暑さ・寒さ対策など、手軽な工夫を知ってみよう！'],
+B:['🟢','TYPE B','住まいを改善するタイプ','暑さ・寒さを我慢するより、住まいの環境そのものを改善して、快適に暮らしたいタイプ。','#43a047','内窓の設置や本格的な断熱改修を考えてみよう！'],
+C:['🔵','TYPE C','知って納得するタイプ','気候変動や断熱について、仕組みや効果を理解し、納得してから行動したいタイプ。','#3186c7','断熱前後の室温や光熱費など、実際のデータを見てみよう！'],
+D:['🟡','TYPE D','地域に広げるタイプ','自分の暮らしだけでなく、学校や地域の環境もよくしたい。仲間と一緒に取り組むことに関心があるタイプ。','#bd8700','学校断熱や地域の気候変動対策など、みらたまの活動をのぞいてみよう！']};
+let node='START', history=[];
+const $=id=>document.getElementById(id);
+function render(){
+ if(R[node]){const r=R[node];$('questionCard').classList.add('hidden');$('hint').classList.add('hidden');$('buttons').classList.add('hidden');$('result').classList.remove('hidden');$('reset').classList.remove('hidden');$('progress').style.width='100%';$('result').style.background=r[4];$('result').innerHTML=`<div class="resultIcon">${r[0]}</div><div class="resultType">${r[1]}</div><h2>${r[2]}</h2><p>${r[3]}</p><div class="next">💡 あなたへのおすすめ：${r[5]}</div>`;}
+ else{const q=Q[node];$('tag').textContent=q[0];$('question').textContent=q[1];$('questionCard').classList.remove('hidden');$('hint').classList.remove('hidden');$('buttons').classList.remove('hidden');$('result').classList.add('hidden');$('reset').classList.add('hidden');$('progress').style.width=Math.min(90,history.length*20)+'%';}
+ renderRoute(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function answer(choice){const q=Q[node];history.push([q[0],choice]);node=choice==='YES'?q[2]:q[3];render();}
+function renderRoute(){if(!history.length){$('route').classList.add('hidden');return;}$('route').classList.remove('hidden');$('chips').innerHTML=history.map(([q,a])=>`<span class="chip">${q} → ${a}</span>`).join('');}
+function resetApp(){node='START';history=[];$('result').innerHTML='';render();}
+function showAdmin(open){$('quizArea').classList.toggle('hidden',open);$('adminPage').classList.toggle('hidden',!open);$('adminOpen').classList.toggle('hidden',open);if(open)renderAdmin();window.scrollTo({top:0,behavior:'smooth'});}
+function renderAdmin(){
+ const order=['START','Q2','Q3','Q4','Q5','Q6','Q7','Q8','Q9','Q10'];
+ const dest=k=>R[k]?'TYPE '+k:k;
+ $('adminQuestions').replaceChildren();
+ order.forEach(k=>{const q=Q[k],tr=document.createElement('tr');[k,q[1],dest(q[2]),dest(q[3])].forEach((value,i)=>{const td=document.createElement('td');td.textContent=value;if(i>=2)td.className='dest';tr.appendChild(td)});$('adminQuestions').appendChild(tr)});
+ const advice={A:['DIY断熱の写真','窓まわりの手軽な工夫','「まずは何を試してみたいですか？」'],B:['内窓・本格断熱改修の事例','専門家への相談方法','「家のどこが一番暑い・寒いですか？」'],C:['断熱前後の室温グラフ','光熱費やサーモカメラ画像','「数字で見てみたい効果はありますか？」'],D:['学校の暑さアンケート','みらたまの活動紹介・勉強会','「地域で気になる場所はありますか？」']};
+ $('adminResults').replaceChildren();
+ Object.keys(R).forEach(k=>{const r=R[k],box=document.createElement('div');box.className='adminResult';const title=document.createElement('strong');title.textContent=r[1]+'｜'+r[2];box.appendChild(title);const meaning=document.createElement('p');meaning.textContent='診断の意味：'+r[3];box.appendChild(meaning);const ul=document.createElement('ul');advice[k].forEach(a=>{const li=document.createElement('li');li.textContent=a;ul.appendChild(li)});box.appendChild(ul);$('adminResults').appendChild(box)});
+}
+render();
+</script>
+</body>
+</html>
